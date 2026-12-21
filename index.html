@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>🔍 키워드 리포트 외부 이슈 시안</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📰</text></svg>">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#EEF0F4;--board:#FFFFFF;--card:#F4F5F8;--line:#E3E6EC;--fg:#16181D;--muted:#6B7280;--faint:#9AA1AC;--blue:#2453E0;--blue-bg:#EAF0FF;--red:#E03A3A;--red-bg:#FDECEC;--green:#1D7A45;--green-bg:#E6F4EC;--note:#FFF9E6;--note-line:#F1E3B3}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Urbanist,Pretendard,-apple-system,sans-serif;background:var(--bg);color:var(--fg);font-size:11px;line-height:1.55;padding:24px 20px 40px;
+  background-image:radial-gradient(900px 500px at 8% -10%,#DCE4FF 0,transparent 60%),radial-gradient(700px 420px at 100% 0,#E9E4FF 0,transparent 55%)}
+.kr{font-family:Pretendard,sans-serif}
+.board{max-width:1120px;margin:0 auto;background:rgba(255,255,255,.82);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-radius:28px;box-shadow:0 10px 40px rgba(20,24,40,.08);overflow:hidden}
+.demo{background:#FFF4D6;color:#7A5A00;font-size:11px;font-weight:600;text-align:center;padding:7px 12px}
+/* 상단 검정 영역 (작게) */
+.top{background:#111318;color:#fff;padding:18px 28px 20px}
+.crumb{font-size:10px;color:#8B93A1;letter-spacing:.02em}
+.th{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-top:4px}
+.th h1{font-size:28px;font-weight:800;letter-spacing:-.02em}
+.th .meta{font-size:13px;color:#9CA3AF}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}
+.kpi{background:rgba(255,255,255,.07);border-radius:14px;padding:11px 14px}
+.kpi .l{font-size:10px;color:#9CA3AF}
+.kpi .v{font-size:22px;font-weight:800;margin-top:2px;font-variant-numeric:tabular-nums}
+.kpi .v small{font-size:11px;font-weight:600;color:#9CA3AF;margin-left:2px}
+.kpi .s{font-size:10px;color:#8B93A1;margin-top:1px}
+.up{color:#7EA2FF}.dn{color:#FF8A8A}
+/* 본문 */
+.body{padding:20px 28px 28px;display:flex;flex-direction:column;gap:16px}
+.sec{background:var(--card);border-radius:20px;padding:16px}
+.sh{display:flex;align-items:center;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.pill{background:#3A3F4A;color:#fff;font-size:11px;font-weight:700;border-radius:999px;padding:4px 11px}
+.sh .sub{font-size:10px;color:var(--muted)}
+.sh .sp{flex:1}
+.btn{font:600 11px Pretendard,sans-serif;border-radius:999px;padding:5px 12px;cursor:pointer;background:var(--blue-bg);color:var(--blue);border:1px solid #BBD0FF;display:inline-flex;align-items:center;gap:5px}
+.btn svg{width:12px;height:12px}
+/* 3줄 요약 */
+.sum{background:#fff;border-radius:14px;overflow:hidden}
+.sum div{display:grid;grid-template-columns:64px 1fr;gap:10px;padding:9px 14px;border-top:1px solid var(--line);font-size:12px}
+.sum div:first-child{border-top:0}
+.sum b{font-size:11px;font-weight:800}
+.sum .i b{color:var(--blue)}.sum .d b{color:var(--red)}.sum .a b{color:var(--green)}
+.ref{color:var(--blue);font-weight:700;font-size:10px;text-decoration:none;vertical-align:1px;margin-left:1px}
+.ref:hover{text-decoration:underline}
+/* 필터 */
+.flt{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
+.fr{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.fr .lab{font-size:10px;color:var(--muted);width:48px}
+.chip{font:600 11px Pretendard,sans-serif;border:1px solid var(--line);background:#fff;color:var(--fg);border-radius:999px;padding:4px 11px;cursor:pointer}
+.chip[aria-pressed=true]{background:#16181D;color:#fff;border-color:#16181D}
+.chip.inc[aria-pressed=true]{background:var(--blue);border-color:var(--blue)}
+.chip.dec[aria-pressed=true]{background:var(--red);border-color:var(--red)}
+/* 이슈 카드 */
+.cards{display:flex;flex-direction:column;gap:10px}
+.gh{font-size:12px;font-weight:800;margin:6px 2px 0}
+.card{background:#fff;border-radius:16px;padding:14px 16px}
+.ch{display:flex;align-items:flex-start;gap:10px}
+.no{font-family:Urbanist;font-size:20px;font-weight:800;color:var(--blue);line-height:1}
+.card.dec .no{color:var(--red)}
+.ct{flex:1;min-width:0}
+.ct h3{font-size:14px;font-weight:800;letter-spacing:-.01em}
+.tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:5px;align-items:center}
+.tag{font-size:10px;font-weight:600;border-radius:999px;padding:2px 8px;background:var(--card);color:var(--muted)}
+.tag.cat{background:#EEF1F6;color:#3A3F4A}
+.tag.ex{background:var(--blue-bg);color:var(--blue)}
+.tag.cmp{background:#F1F2F5;color:var(--muted)}
+.tag.none{background:#F1F2F5;color:var(--faint)}
+.mt{font-size:10px;color:var(--muted)}
+.met{text-align:right;white-space:nowrap}
+.met .a{font-size:15px;font-weight:800;font-variant-numeric:tabular-nums}
+.met .b{font-size:10px;color:var(--faint)}
+.dp{display:inline-block;border-radius:999px;font-size:10px;font-weight:700;padding:2px 8px;margin-left:6px;vertical-align:2px}
+.dp.inc{background:var(--blue-bg);color:var(--blue)}.dp.dec{background:var(--red-bg);color:var(--red)}
+.kw{font-size:11px;color:var(--fg);margin-top:9px}
+.kw span{color:var(--muted)}
+.desc{font-size:12px;margin-top:8px;color:#2B2F38}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.box{border-radius:12px;padding:10px 12px}
+.box .bt{font-size:10px;font-weight:700;color:var(--muted);margin-bottom:5px}
+.ev{background:var(--card)}
+.ev li{list-style:none;display:flex;gap:6px;font-size:11px;padding:2px 0}
+.ev li a.n{font-family:Urbanist;font-weight:800;color:var(--blue);text-decoration:none;min-width:16px}
+.ev li .t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ins{background:var(--blue-bg)}
+.ins p{font-size:11px;color:#1E2A55}
+.jl{font-size:10px;font-weight:700;border-radius:999px;padding:2px 8px;float:right}
+.jl.up{background:var(--green-bg);color:var(--green)}.jl.keep{background:#EEF1F6;color:#3A3F4A}.jl.down{background:var(--red-bg);color:var(--red)}
+.empty{font-size:11px;color:var(--faint);text-align:center;padding:18px}
+/* 다음 액션 */
+.act{background:var(--note);border:1px solid var(--note-line);border-radius:16px;padding:14px 16px}
+.act h4{font-size:12px;font-weight:800;margin-bottom:6px}
+.act li{list-style:none;font-size:12px;padding:3px 0;display:flex;gap:8px;align-items:baseline}
+.act li .jl{float:none;flex:none}
+/* 원문 목록 표 */
+.tw{background:#fff;border-radius:14px;overflow:hidden}
+table{width:100%;border-collapse:collapse;font-size:11px}
+th{font-size:10px;font-weight:600;color:var(--muted);background:#FAFBFC;padding:8px 10px;text-align:center;cursor:pointer;user-select:none;white-space:nowrap;border-bottom:1px solid var(--line)}
+th .ar{color:var(--faint);margin-left:3px}
+td{padding:8px 10px;border-top:1px solid #F0F1F4;text-align:center;font-weight:400}
+td.l{text-align:left}
+tr:target td,tr.hl td{background:#FFF7D6}
+td a{color:var(--fg);text-decoration:none}
+td a:hover{color:var(--blue);text-decoration:underline}
+.go{color:var(--blue)!important;font-weight:600}
+.foot{display:flex;justify-content:space-between;font-size:10px;color:var(--faint);padding:0 28px 18px}
+/* 모달 */
+.mb{position:fixed;inset:0;background:rgba(15,17,22,.45);display:none;align-items:center;justify-content:center;z-index:50;padding:20px}
+.mb.on{display:flex}
+.md{background:#fff;border-radius:20px;max-width:460px;width:100%;padding:20px 22px;position:relative}
+.md h5{font-size:14px;font-weight:800;margin-bottom:10px}
+.x{position:absolute;top:12px;right:12px;width:28px;height:28px;border-radius:50%;border:0;background:var(--card);cursor:pointer;font-size:14px;color:var(--muted)}
+.nt{background:var(--note);border:1px solid var(--note-line);border-radius:12px;padding:10px 12px}
+.nt div{font-size:11px;padding:2px 0}
+@media(max-width:760px){.kpis{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}.body,.top{padding-left:16px;padding-right:16px}}
+</style>
+</head>
+<body class="kr">
+<div class="board">
+  <div class="demo">시안 · 화면 구성 확인용 예시 데이터 (광고비·키워드 수치는 실제 값이 아님, 기사는 실제 보도)</div>
+
+  <header class="top">
+    <p class="crumb">퍼포먼스팀 › 키워드 데일리 리포트 › 05 외부 이슈</p>
+    <div class="th"><h1>외부 이슈 브리핑</h1><span class="meta">파워링크 일간 · 기준 12.14(월) · 비교 12.07(월) 전주 동요일 · 매일 오전 발행</span></div>
+    <div class="kpis">
+      <div class="kpi"><p class="l">광고비</p><p class="v">1,482<small>만 원</small></p><p class="s">전주 1,391만 원 · <span class="up">+91만 원</span></p></div>
+      <div class="kpi"><p class="l">광고비 증가 키워드</p><p class="v up">12<small>개</small></p><p class="s">외부 이슈 확인 7개</p></div>
+      <div class="kpi"><p class="l">광고비 하락 키워드</p><p class="v dn">9<small>개</small></p><p class="s">비교일 이슈 확인 2개</p></div>
+      <div class="kpi"><p class="l">근거 기사</p><p class="v">8<small>건</small></p><p class="s">기준일·전일 보도</p></div>
+    </div>
+  </header>
+
+  <main class="body">
+    <!-- 3줄 요약 -->
+    <section class="sec">
+      <div class="sh"><span class="pill">오늘 요약</span><span class="sp"></span>
+        <button class="btn" data-open="crit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>집계 기준</button></div>
+      <div class="sum">
+        <div class="i"><b>증가</b><span>롯데온 714만 명 유출·공동소송 모집 보도로 개인정보유출 소송 키워드 광고비 증가<a class="ref" href="#a3">[3]</a> · 교제살인 보도 후 교제폭력 키워드 동반 증가<a class="ref" href="#a5">[5]</a></span></div>
+        <div class="d"><b>하락</b><span>음주운전 키워드는 비교일(12.07) 연말 단속 보도에 따른 기저효과<a class="ref" href="#a8">[8]</a></span></div>
+        <div class="a"><b>대응</b><span>개인정보유출 소송 키워드 순위 점검 · 교제폭력 노출 유지 · 음주운전 입찰가 유지</span></div>
+      </div>
+    </section>
+
+    <!-- 이슈 카드 -->
+    <section class="sec">
+      <div class="sh"><span class="pill">카테고리별 외부 이슈</span><span class="sub">광고비 증감 큰 순 · 증감은 만 원 단위 반올림</span></div>
+      <div class="flt">
+        <div class="fr"><span class="lab">구분</span><button class="chip" data-f="side" data-v="all" aria-pressed="true">전체</button><button class="chip inc" data-f="side" data-v="inc" aria-pressed="false">광고비 증가</button><button class="chip dec" data-f="side" data-v="dec" aria-pressed="false">광고비 하락</button></div>
+        <div class="fr"><span class="lab">카테고리</span><span id="catchips"></span></div>
+      </div>
+      <div class="cards" id="cards"></div>
+    </section>
+
+    <!-- 다음 액션 -->
+    <section class="act">
+      <h4>📋 오늘 검토 제안</h4>
+      <ul>
+        <li><span class="jl up">증액</span>개인정보유출 소송·공동소송 키워드 평균 순위 점검 후 상위 노출 유지 (공동소송 모집 확산 중)<a class="ref" href="#a3">[3]</a></li>
+        <li><span class="jl keep">유지</span>교제폭력·데이트폭력 키워드 현 입찰가 유지, 2~3일 추이 확인<a class="ref" href="#a5">[5]</a></li>
+        <li><span class="jl keep">유지</span>음주운전 키워드는 기저효과로 판단, 입찰가 조정 없이 다음 주 동요일 재확인</li>
+      </ul>
+    </section>
+
+    <!-- 근거 기사 목록 -->
+    <section class="sec" id="src">
+      <div class="sh"><span class="pill">근거 기사 목록</span><span class="sub">본문 [번호]를 누르면 해당 기사로 이동 · 제목을 누르면 원문</span></div>
+      <div class="tw"><table id="tbl"><thead><tr>
+        <th data-k="n">번호<span class="ar">↕</span></th><th data-k="d">날짜<span class="ar">↕</span></th><th data-k="c">연결 카테고리<span class="ar">↕</span></th><th data-k="t" style="text-align:left">기사 제목<span class="ar">↕</span></th><th data-k="m">매체<span class="ar">↕</span></th><th>원문</th>
+      </tr></thead><tbody></tbody></table></div>
+    </section>
+  </main>
+  <div class="foot"><span>YK 기획 퍼포먼스팀 · 키워드 데일리 리포트</span><span>기준 12.14(월) · 1/1</span></div>
+</div>
+
+<div class="mb" id="crit"><div class="md" role="dialog" aria-label="집계 기준">
+  <button class="x" aria-label="닫기">✕</button>
+  <h5>집계 기준</h5>
+  <div class="nt">
+    <div>- 비교 기준: 전주 동요일 (휴일이면 2주 전 동요일)</div>
+    <div>- 광고비 증가 키워드: 기준일·전일 보도 기사를 외부 이슈로 연결</div>
+    <div>- 광고비 하락 키워드: 비교일·그 전일 보도를 확인 (기저효과 판단)</div>
+    <div>- 키워드 매칭은 그룹명이 아니라 키워드 기준</div>
+    <div>- 콜·방문 집계에서 로톡·바이럴·제휴 유입 제외</div>
+    <div>- 제목·본문·근거 기사의 주제가 같은지 확인 후 게재</div>
+  </div>
+</div></div>
+
+<script>
+const A=[
+ {n:1,d:'12.14',c:'민사 › 개인정보',m:'위키트리',t:'라이언에어 승객 50만 명 정보, 결제대행사 APEXX 해킹으로 노출',u:'https://www.wikitree.co.kr/articles/1182906'},
+ {n:2,d:'12.13',c:'민사 › 개인정보',m:'한국일보',t:'[사설] 공동현관 비번도 속속 뚫려… 안전까지 위협하는 해킹',u:'https://www.hankookilbo.com/news/article/A2026121313260002396?did=NA'},
+ {n:3,d:'12.14',c:'민사 › 개인정보',m:'세계일보',t:'롯데온 714만명 개인정보 유출…공동소송 참여자 모집',u:'https://www.segye.com/newsView/20261214505922?OutUrl=naver'},
+ {n:4,d:'12.14',c:'형사 › 소년',m:'강원도민일보',t:"촉법소년 연령 하향 범죄예방 기대 '인력 확충' 관건",u:'https://www.kado.net/news/articleView.html?idxno=2091148'},
+ {n:5,d:'12.14',c:'형사 › 폭력',m:'서울경제',t:'5살 어린 여친 지인들이 "야" 반말했다는 이유로…여성 2명 살해한 50대',u:'https://www.sedaily.com/article/20126173?ref=naver'},
+ {n:6,d:'12.14',c:'형사 › 수사',m:'매일경제',t:"'검사 보완수사권 폐지 우려' 정성호 의원, 보완법 직접 발의",u:'https://www.mk.co.kr/article/12233590'},
+ {n:7,d:'12.14',c:'형사 › 폭력',m:'동아일보',t:'세종 흉기난동 11일만에 또 뚫린 학교… 서울 고교서 졸업생이 둔기',u:'https://www.donga.com/news/Society/article/all/20261214/135192464/2'},
+ {n:8,d:'12.06',c:'형사 › 교통',m:'예시',t:'(예시) 연말 음주운전 특별단속 시작 보도',u:''}
+];
+const C=[
+ {side:'inc',cat:'민사',path:'민사 › 개인정보 › 개인정보유출',title:'개인정보 유출 소송',kws:['개인정보유출 소송','개인정보유출 손해배상','공동소송 변호사'],cur:186,cmp:112,
+  desc:'롯데온·라이언에어 등 대규모 유출이 이어지고 공동소송 참여자 모집 기사가 나오며 피해자 소송 문의 검색 증가',ev:[3,1,2],ins:'기업 자문이 아니라 개인 피해자의 손해배상 수요. 공동소송 모집 경쟁사 확인 필요',jl:['up','증액']},
+ {side:'inc',cat:'형사',path:'형사 › 폭력 › 교제폭력',title:'교제폭력·데이트폭력',kws:['교제폭력 변호사','데이트폭력 처벌','접근금지 신청'],cur:142,cmp:98,
+  desc:'데이트폭력 안전조치 종료 6일 만에 발생한 교제살인 보도로 피해자 보호·처벌 관련 검색 증가',ev:[5,7],ins:'피해자 측 상담 수요. 접근금지·잠정조치 안내 소재 점검',jl:['keep','유지']},
+ {side:'inc',cat:'형사',path:'형사 › 소년 › 촉법소년',title:'촉법소년 연령 하향',kws:['촉법소년 변호사','소년보호재판'],cur:64,cmp:41,
+  desc:'형사미성년자 기준을 만 13세 미만으로 낮추는 정부 방침 보도로 학부모 검색 증가',ev:[4],ins:'아직 시행 전이라 일시적 관심 가능성. 2~3일 추이 확인',jl:['keep','유지']},
+ {side:'inc',cat:'형사',path:'형사 › 수사 › 경찰조사',title:'경찰 조사·보완수사',kws:['경찰조사 변호사','보완수사 요구'],cur:88,cmp:76,
+  desc:'검사 보완수사권 관련 보완법 발의 보도. 광고비 증가 폭은 작음',ev:[6],ins:'법안 발의 단계라 검색 영향 제한적',jl:['keep','유지']},
+ {side:'dec',cat:'형사',path:'형사 › 교통 › 음주운전',title:'음주운전',kws:['음주운전 변호사','음주측정거부'],cur:121,cmp:167,
+  desc:'비교일(12.07) 연말 특별단속 보도로 검색이 몰렸던 기저효과',ev:[8],ins:'기준일 하락은 일시적. 입찰가 조정 없이 다음 주 동요일 재확인',jl:['keep','유지']},
+ {side:'dec',cat:'가사',path:'가사 › 이혼 › 재산분할',title:'이혼 재산분할',kws:['재산분할 변호사'],cur:54,cmp:71,
+  desc:'',ev:[],ins:'',jl:null}
+];
+const $=s=>document.querySelector(s);let side='all',cat='전체';
+const man=v=>(v>0?'+':'')+v+'만 원';
+function chips(){const cats=['전체',...new Set(C.map(c=>c.cat))];
+ $('#catchips').innerHTML=cats.map(c=>`<button class="chip" data-f="cat" data-v="${c}" aria-pressed="${c===cat}">${c}</button>`).join(' ');}
+function draw(){
+ const L=C.filter(c=>(side==='all'||c.side===side)&&(cat==='전체'||c.cat===cat)).sort((a,b)=>Math.abs(b.cur-b.cmp)-Math.abs(a.cur-a.cmp));
+ let i=0,h='';
+ for(const s of ['inc','dec']){const g=L.filter(c=>c.side===s);if(!g.length)continue;
+  h+=`<p class="gh">${s==='inc'?'광고비 증가 키워드':'광고비 하락 키워드 · 비교일 이슈'}</p>`;
+  for(const c of g){i++;const d=c.cur-c.cmp;
+   h+=`<article class="card ${s}"><div class="ch"><span class="no">${String(i).padStart(2,'0')}</span>
+   <div class="ct"><h3>${c.title}</h3><div class="tags"><span class="tag cat">${c.path}</span>${c.ev.length?`<span class="tag ${s==='inc'?'ex':'cmp'}">${s==='inc'?'외부 이슈':'외부 이슈(비교일)'}</span><span class="mt">근거 ${c.ev.length}건</span>`:'<span class="tag none">확인된 외부 이슈 없음</span>'}</div></div>
+   <div class="met"><div class="a">${c.cur}만 원<span class="dp ${s}">${man(d)}</span></div><div class="b">전주 ${c.cmp}만 원</div></div></div>
+   <p class="kw">${c.kws.join(' / ')}</p>
+   ${c.ev.length?`<p class="desc">${c.desc}</p><div class="two"><div class="box ev"><p class="bt">근거 기사</p><ul>${c.ev.map(n=>{const a=A[n-1];return`<li><a class="n" href="#a${n}">${n}</a><span class="t" title="${a.t}">${a.t}</span></li>`}).join('')}</ul></div>
+   <div class="box ins"><p class="bt">인사이트 ${c.jl?`<span class="jl ${c.jl[0]}">${c.jl[1]}</span>`:''}</p><p>${c.ins}</p></div></div>`:`<p class="desc" style="color:var(--faint)">${s==='inc'?'기준일·전일':'비교일·전일'} 보도에서 연결할 기사를 찾지 못함</p>`}
+   </article>`;}}
+ $('#cards').innerHTML=h||'<div class="empty">조건에 맞는 키워드가 없어요.</div>';}
+let sk='n',sd=1;
+function tbl(){const R=[...A].sort((a,b)=>{const x=a[sk],y=b[sk];return(typeof x==='number'?x-y:String(x).localeCompare(String(y),'ko'))*sd;});
+ $('#tbl tbody').innerHTML=R.map(a=>`<tr id="a${a.n}"><td>${a.n}</td><td>${a.d}</td><td>${a.c}</td><td class="l">${a.u?`<a href="${a.u}" target="_blank" rel="noopener">${a.t}</a>`:a.t}</td><td>${a.m}</td><td>${a.u?`<a class="go" href="${a.u}" target="_blank" rel="noopener">원문 ↗</a>`:'—'}</td></tr>`).join('');
+ document.querySelectorAll('#tbl th[data-k]').forEach(t=>t.querySelector('.ar').textContent=t.dataset.k===sk?(sd>0?'↑':'↓'):'↕');}
+document.addEventListener('click',e=>{const b=e.target.closest('.chip');if(b){if(b.dataset.f==='side')side=b.dataset.v;else cat=b.dataset.v;
+  document.querySelectorAll(`.chip[data-f="${b.dataset.f}"]`).forEach(x=>x.setAttribute('aria-pressed',x===b));draw();}
+ const th=e.target.closest('#tbl th[data-k]');if(th){if(sk===th.dataset.k)sd=-sd;else{sk=th.dataset.k;sd=1;}tbl();}
+ const r=e.target.closest('a[href^="#a"]');if(r){const t=document.querySelector(r.getAttribute('href'));if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth',block:'center'});document.querySelectorAll('tr.hl').forEach(x=>x.classList.remove('hl'));t.classList.add('hl');}}
+ const o=e.target.closest('[data-open]');if(o)$('#'+o.dataset.open).classList.add('on');
+ if(e.target.classList.contains('x')||e.target.classList.contains('mb'))document.querySelectorAll('.mb').forEach(m=>m.classList.remove('on'));});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.mb').forEach(m=>m.classList.remove('on'));});
+chips();draw();tbl();
+</script>
+</body>
+</html>
